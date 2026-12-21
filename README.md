@@ -31,20 +31,20 @@ This repo fixes each of those, one project at a time.
 
 ### How the pieces connect
 
-\`\`\`mermaid
-flowchart LR
-    P1[1. Lead List & ICP] --> P2[(2. Postgres CRM<br/>+ Webhooks)]
-    P2 <--> HS[HubSpot / Attio sync]
-    P2 --> P3[3. Enrichment Waterfall<br/>+ verification + cost log]
-    P3 --> P4[4. Hybrid Lead Scoring]
-    P4 --> P5[5. Outbound Dial & Email<br/>+ reply triage]
-    P5 --> PIPE[Meetings &<br/>Qualified Pipeline]
-    PIPE --> REV[Closed Revenue]
-    ADS[Google Ads clicks<br/>GCLID / GBRAID] --> P6[6. Offline Conversion<br/>Attribution]
+```mermaid
+flowchart TD
+    P1["1. Lead List & ICP"] --> P2[("2. Postgres CRM + Webhooks")]
+    P2 <--> HS["HubSpot / Attio Sync"]
+    P2 --> P3["3. Enrichment Waterfall (Verification + Cost Log)"]
+    P3 --> P4["4. Hybrid Lead Scoring"]
+    P4 --> P5["5. Outbound Dial & Email + Reply Triage"]
+    P5 --> PIPE["Meetings & Qualified Pipeline"]
+    PIPE --> REV["Closed Revenue"]
+    ADS["Google Ads Clicks (GCLID / GBRAID)"] --> P6["6. Offline Conversion Attribution"]
     REV --> P6
-    P2 --> P7[7. Multi-Tenant Engine<br/>& Live Dashboards]
+    P2 --> P7["7. Multi-Tenant Engine & Live Dashboards"]
     P6 --> P7
-\`\`\`
+```
 
 ### Project 1: Lead List & ICP Tooling
 
@@ -96,7 +96,7 @@ flowchart LR
 
 | Weeks | Projects |
 | :--- | :--- |
-| **W1** | Repo setup: \`CLAUDE.md\`, \`.claude/settings.json\` guardrails, \`ruff\` / \`pytest\` hooks, \`git worktree\`, GitHub Actions CI |
+| **W1** | Repo setup: `CLAUDE.md`, `.claude/settings.json` guardrails, `ruff` / `pytest` hooks, `git worktree`, GitHub Actions CI |
 | **W2** | Project 2: Postgres CRM + webhooks |
 | **W3** | Project 3: Enrichment waterfall |
 | **W4** | Project 4: Hybrid scoring + HubSpot / Attio sync |
@@ -108,7 +108,7 @@ flowchart LR
 
 ## 4. Skills Progression (Beginner to Full Data Engineering)
 
-\`\`\`text
+```text
 Start:  Very little technical AI knowledge
   │
   ├─ 1. Agentic workflow   → specs, guardrails, hooks, worktree PRs, CI
@@ -119,14 +119,14 @@ Start:  Very little technical AI knowledge
   ├─ 6. Attribution        → GCLID / GBRAID, Enhanced Conversions, offline uploads
   │
 End:    Multi-tenant production revenue system with live dashboards
-\`\`\`
+```
 
 ## 5. Weekly Build Cadence & How to Follow Along
 
 **10 build hours per week:**
 
 - **Mon (1.5h):** Research + 1-page Spec & Schema before coding.
-- **Wed (1.5h):** Build sprint #1 in an isolated \`git worktree\`.
+- **Wed (1.5h):** Build sprint #1 in an isolated `git worktree`.
 - **Thu (1.5h):** Two-person partner PR review & integration sync.
 - **Fri (1.5h):** 25–30 row LLM evals, error handling, merge the weekly slice.
 - **Sat (4h):** Deep build sprint #2, ship the weekly slice, record a **2-minute Loom**.
@@ -135,6 +135,7 @@ End:    Multi-tenant production revenue system with live dashboards
 
 - **1 Saturday vertical slice** shipped with a **2-minute Loom** demo.
 - **≥ 2 merged worktree PRs** with green CI.
+- **Document every finished project:** whenever one of the seven tools wraps up, write a short closeout doc covering what was built, what was learned, key decisions, and results (saved under `docs/` and linked in the build log).
 
 **System telemetry I track:**
 
@@ -147,13 +148,13 @@ End:    Multi-tenant production revenue system with live dashboards
 | Google Ads offline conversion match rate | **70–85%** |
 | Loom teardowns | Accounts enriched, 90-sec teardowns sent, positive replies, meetings booked (100 accounts, ≥ 10 Looms) |
 
-**How to follow along:** watch the Saturday Looms in the build log, read the weekly PRs, and open an issue if you want to build a piece yourself.
+**How to follow along:** watch the Saturday Looms, read the weekly PRs and per-project closeout docs in the build log, and open an issue if you want to build a piece yourself.
 
 ### Tracking the funnel
 
 The engine tracks a universal agency GTM pipeline:
 
-\`Dials / Touches → Connects → Conversations → Meetings Booked → Qualified Pipeline → Closed Revenue\`
+`Dials / Touches → Connects → Conversations → Meetings Booked → Qualified Pipeline → Closed Revenue`
 
 - **Daily:** log leading inputs (dials and touches, same-day follow-ups, list quality).
 - **Weekly:** review the conversion ratio between each stage, rated **Red / Yellow / Green**, to find the one bottleneck.
@@ -161,20 +162,22 @@ The engine tracks a universal agency GTM pipeline:
 
 ## 6. Build Log
 
-| Week | Dates | Slice shipped | PRs merged | Saturday 2-min Loom | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **W1** | Dec 21–27, 2026 | Repo + \`CLAUDE.md\` + guardrails/hooks + CI | — | — | — |
-| **W2** | Dec 28, 2026 – Jan 3, 2027 | Postgres CRM + webhook ingestion | — | — | — |
-| **W3** | Jan 4–10, 2027 | Enrichment waterfall + verification gate | — | — | — |
-| **W4** | Jan 11–17, 2027 | Hybrid lead scoring + CRM sync | — | — | — |
-| **W5** | Jan 18–24, 2027 | Deliverability ops + bounce/reply monitor | — | — | — |
-| **W6** | 25–31 Jan 2027 | Signal-based outbound + reply triage | — | — | — |
-| **W7** | Feb 1–7, 2027 | Google Ads offline conversion attribution | — | — | — |
-| **W8** | Feb 8–14, 2027 | Programmatic SEO + GEO / AEO tracker | — | — | — |
-| **W9** | Feb 15–21, 2027 | Multi-tenant Agency Revenue Engine + dashboards | — | — | — |
-| **W10** | Feb 22–28, 2027 | 7-day autonomous live run + 5-min Loom | — | — | — |
-| **W11** | Mar 1–7, 2027 | Engine run on 100 agency accounts + ≥ 10 Loom teardowns | — | — | — |
-| **W12** | Mar 8–14, 2027 | Full-funnel telemetry report + retrospective | — | — | — |
+> **Standing documentation rule:** Every project is only done once it has a short closeout write-up covering **what was built, what was learned, key decisions, and results** — added here or saved as a per-project doc under `docs/` and linked in the **Project doc** column.
+
+| Week | Dates | Slice shipped | PRs merged | Saturday 2-min Loom | Project doc | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **W1** | Dec 21–27, 2026 | Repo + `CLAUDE.md` + guardrails/hooks + CI | — | — | — | — |
+| **W2** | Dec 28, 2026 – Jan 3, 2027 | Postgres CRM + webhook ingestion | — | — | — | — |
+| **W3** | Jan 4–10, 2027 | Enrichment waterfall + verification gate | — | — | — | — |
+| **W4** | Jan 11–17, 2027 | Hybrid lead scoring + CRM sync | — | — | — | — |
+| **W5** | Jan 18–24, 2027 | Deliverability ops + bounce/reply monitor | — | — | — | — |
+| **W6** | 25–31 Jan 2027 | Signal-based outbound + reply triage | — | — | — | — |
+| **W7** | Feb 1–7, 2027 | Google Ads offline conversion attribution | — | — | — | — |
+| **W8** | Feb 8–14, 2027 | Programmatic SEO + GEO / AEO tracker | — | — | — | — |
+| **W9** | Feb 15–21, 2027 | Multi-tenant Agency Revenue Engine + dashboards | — | — | — | — |
+| **W10** | Feb 22–28, 2027 | 7-day autonomous live run + 5-min Loom | — | — | — | — |
+| **W11** | Mar 1–7, 2027 | Engine run on 100 agency accounts + ≥ 10 Loom teardowns | — | — | — | — |
+| **W12** | Mar 8–14, 2027 | Full-funnel telemetry report + retrospective | — | — | — | — |
 
 ---
 
